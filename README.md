@@ -1,6 +1,12 @@
-# NVF Cheatsheet
+# nvf
 
-## General, Editing & Macros
+Standalone, modular Neovim configuration built with
+[nvf](https://github.com/notashelf/nvf) and a live OKLCH Matugen theme engine.
+
+## Cheatsheet
+
+<details>
+<summary><strong>General, Editing &amp; Macros</strong></summary>
 
 | Key                   | Mode     | Action                                                                                                             |
 | :-------------------- | :------- | :----------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +25,10 @@
 | `ciq` / `cab`         | Normal   | `mini.ai`: change inside any quote / around any bracket                                                            |
 | `<leader>?`           | Normal   | Open this cheatsheet (`:Cheatsheet`)                                                                               |
 
-## Files, Windows & Buffers
+</details>
+
+<details>
+<summary><strong>Files, Windows &amp; Buffers</strong></summary>
 
 | Key                                   | Action                                                                          |
 | :------------------------------------ | :------------------------------------------------------------------------------ |
@@ -31,7 +40,10 @@
 | `<leader>bd`                          | Smart buffer delete (preserves Neo-tree/split layout, prompts if modified)      |
 | `q`                                   | Close throwaway windows (`help`, `qf`, `man`, `checkhealth`, `oil`, run output) |
 
-## Telescope (Find)
+</details>
+
+<details>
+<summary><strong>Telescope (Find)</strong></summary>
 
 | Key                         | Action                                 |
 | :-------------------------- | :------------------------------------- |
@@ -45,7 +57,10 @@
 | `<leader>ft`                | Find TODOs (`TodoTelescope`)           |
 | `<leader>fh` / `<leader>fk` | Help tags / search keymaps             |
 
-## LSP, Diagnostics & Navigation
+</details>
+
+<details>
+<summary><strong>LSP, Diagnostics &amp; Navigation</strong></summary>
 
 | Key                   | Action                                               |
 | :-------------------- | :--------------------------------------------------- |
@@ -62,7 +77,10 @@
 | `[[` / `]]`           | Previous / next illuminated reference                |
 | `[t` / `]t`           | Previous / next TODO comment                         |
 
-## Terminal, Runner, LaTeX & Notifications
+</details>
+
+<details>
+<summary><strong>Terminal, Runner, LaTeX &amp; Notifications</strong></summary>
 
 | Key                         | Action                                                                                                       |
 | :-------------------------- | :----------------------------------------------------------------------------------------------------------- |
@@ -72,7 +90,10 @@
 | `\le`                       | VimTeX: open compile errors                                                                                  |
 | `<leader>nd` / `<leader>nh` | Dismiss Noice notifications / view notification history                                                      |
 
-## Theme Engine & Matugen
+</details>
+
+<details>
+<summary><strong>Theme Engine &amp; Matugen</strong></summary>
 
 | Command / Action               | Effect                                                                     |
 | :----------------------------- | :------------------------------------------------------------------------- |
@@ -84,3 +105,31 @@
 | `:ThemeDebug`                  | Print active preset, mood, tint, and all resolved hex colors               |
 | `:MatugenReload`               | Force reload `~/.cache/matugen/nvim-colors.lua` + user config              |
 | `W` (in Yazi)                  | Pick source color index → update `awww`, Noctalia, and Matugen live        |
+
+</details>
+
+---
+
+## Quick Start
+
+Try it without installing:
+
+```bash
+nix run github:mavn-zero/nvf
+```
+
+### Add to a NixOS Flake
+
+```nix
+inputs.my-nvf = {
+  url = "github:mavn-zero/nvf";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Then add `inputs.my-nvf.packages.${pkgs.stdenv.hostPlatform.system}.default` to
+`environment.systemPackages`.
+
+## License
+
+MIT

@@ -1,5 +1,5 @@
 local function open_cheatsheet()
-  local path = vim.api.nvim_get_runtime_file("CHEATSHEET.md", false)[1]
+  local path = vim.api.nvim_get_runtime_file("README.md", false)[1]
   if not path then
     vim.notify("CHEATSHEET.md not found on runtimepath", vim.log.levels.WARN)
     return
