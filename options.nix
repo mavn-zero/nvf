@@ -76,5 +76,6 @@
   extraPackages = with pkgs; [
     (texliveSmall.withPackages (ps: [ps.latexmk])) # vimtex compiles with latexmk
     rust-analyzer
+    lspmux
   ];
 }

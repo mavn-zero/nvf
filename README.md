@@ -130,6 +130,35 @@ inputs.my-nvf = {
 Then add `inputs.my-nvf.packages.${pkgs.stdenv.hostPlatform.system}.default` to
 `environment.systemPackages`.
 
+### Add to a NixOS Flake
+
+```nix
+inputs.nvf = {
+  url = "github:mavn-zero/nvf";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Add the package to `environment.systemPackages` and enable the `lspmux` user
+service (used by `rust-analyzer` and `clangd`):
+
+```nix
+environment.systemPackages = [
+  inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+
+systemd.user.services.lspmux = {
+  description = "Language server multiplexer";
+  wantedBy = ["default.target"];
+  unitConfig.ConditionUser = "!@system";
+  serviceConfig = {
+    ExecStart = "${pkgs.lspmux}/bin/lspmux server";
+    Restart = "on-failure";
+    RestartSec = 1;
+  };
+};
+```
+
 ## License
 
 MIT
