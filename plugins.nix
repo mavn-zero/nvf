@@ -30,12 +30,6 @@
   utility = {
     surround.enable = true;
     motion.leap.enable = true;
-    oil-nvim = {
-      enable = true;
-      setupOpts = {
-        view_options.show_hidden = true;
-      };
-    };
 
     snacks-nvim = {
       enable = true;

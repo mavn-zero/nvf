@@ -30,22 +30,17 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- q closes throwaway windows (leave alpha, neo-tree, Trouble, toggleterm to their own q)
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
-  pattern = { "help", "qf", "man", "checkhealth", "oil" },
+  pattern = { "help", "qf", "man", "checkhealth" },
   callback = function(ev)
-    vim.keymap.set("n", "q", function()
-      if vim.bo[ev.buf].filetype == "oil" then
-        require("oil").close()
-      elseif not pcall(vim.cmd.close) then
-        vim.cmd.bdelete() -- it was the last window
-      end
-    end, { buffer = ev.buf, silent = true, desc = "Close Window" })
+    vim.bo[ev.buf].buflisted = false
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true, desc = "Close Window" })
   end,
 })
 
 -- Disable mini.indentscope in non-code UI buffers
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
-  pattern = { "alpha", "help", "neo-tree", "oil", "qf", "Trouble", "trouble", "toggleterm" },
+  pattern = { "alpha", "help", "neo-tree", "qf", "Trouble", "trouble", "toggleterm" },
   callback = function()
     vim.b.miniindentscope_disable = true
   end,

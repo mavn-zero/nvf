@@ -5,7 +5,6 @@ local skip_ft = {
   alpha = true,
   help = true,
   ["neo-tree"] = true,
-  oil = true,
   qf = true,
   Trouble = true,
   trouble = true,

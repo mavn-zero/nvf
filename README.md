@@ -30,15 +30,14 @@ Standalone, modular Neovim configuration built with
 <details>
 <summary><strong>Files, Windows &amp; Buffers</strong></summary>
 
-| Key                                   | Action                                                                          |
-| :------------------------------------ | :------------------------------------------------------------------------------ |
-| `-`                                   | Open parent directory in **Oil** (`q` closes)                                   |
-| `<leader>e` / `<leader>E`             | Toggle **Neo-tree** / reveal current file in Neo-tree                           |
-| `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Focus left / down / up / right split                                            |
-| `<S-h>` / `<S-l>`                     | Previous / next buffer                                                          |
-| `<leader>bb`                          | Switch to alternate buffer (`#`)                                                |
-| `<leader>bd`                          | Smart buffer delete (preserves Neo-tree/split layout, prompts if modified)      |
-| `q`                                   | Close throwaway windows (`help`, `qf`, `man`, `checkhealth`, `oil`, run output) |
+| Key                                   | Action                                                                     |
+| :------------------------------------ | :------------------------------------------------------------------------- |
+| `<leader>e` / `<leader>E`             | Toggle **Neo-tree** / reveal current file in Neo-tree                      |
+| `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Focus left / down / up / right split                                       |
+| `<S-h>` / `<S-l>`                     | Previous / next buffer                                                     |
+| `<leader>bb`                          | Switch to alternate buffer (`#`)                                           |
+| `<leader>bd`                          | Smart buffer delete (preserves Neo-tree/split layout, prompts if modified) |
+| `q`                                   | Close throwaway windows (`help`, `qf`, `man`, `checkhealth`, run output)   |
 
 </details>
 

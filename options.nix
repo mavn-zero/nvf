@@ -73,6 +73,10 @@
     require("cheatsheet")
   '';
 
+  luaConfigRC.cheatsheet-path = ''
+    vim.g.nvf_cheatsheet_path = "${./README.md}"
+  '';
+
   extraPackages = with pkgs; [
     (texliveSmall.withPackages (ps: [ps.latexmk])) # vimtex compiles with latexmk
     rust-analyzer

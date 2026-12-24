@@ -1,11 +1,22 @@
 local function open_cheatsheet()
-  local path = vim.api.nvim_get_runtime_file("README.md", false)[1]
-  if not path then
-    vim.notify("CHEATSHEET.md not found on runtimepath", vim.log.levels.WARN)
+  local path = vim.g.nvf_cheatsheet_path
+  if not path or vim.fn.filereadable(path) == 0 then
+    vim.notify("README.md not found", vim.log.levels.WARN)
     return
   end
 
-  local lines = vim.fn.readfile(path)
+  local lines = {}
+  for _, line in ipairs(vim.fn.readfile(path)) do
+    if not line:match("^%s*</?details>%s*$") then
+      local title = line:match("<summary><strong>(.-)</strong></summary>")
+      if title then
+        table.insert(lines, "### " .. title:gsub("&amp;", "&"))
+      else
+        table.insert(lines, line)
+      end
+    end
+  end
+
   local buf = vim.api.nvim_create_buf(false, true)
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
   vim.bo[buf].filetype = "markdown"

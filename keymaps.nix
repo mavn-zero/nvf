@@ -112,8 +112,7 @@ in {
     (nmap "<leader>tt" "<cmd>ToggleTerm direction=horizontal<CR>" "Toggle Bottom Terminal")
     (nmap "<leader>tf" "<cmd>ToggleTerm direction=float<CR>" "Toggle Floating Terminal")
 
-    # Oil & Illuminate references
-    (nmap "-" "<cmd>Oil<CR>" "Open Parent Directory (Oil)")
+    # Illuminate references
     (nmap "]]" "<cmd>lua require('illuminate').goto_next_reference(false)<CR>" "Next Reference")
     (nmap "[[" "<cmd>lua require('illuminate').goto_prev_reference(false)<CR>" "Prev Reference")
   ];
