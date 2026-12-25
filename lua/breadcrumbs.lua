@@ -95,10 +95,11 @@ local function collect_crumbs(buf)
     return {}
   end
 
+  local top_line = vim.fn.line("w0") - 1
   local crumbs = {}
   while node do
     local spec = kinds[node:type()]
-    if spec then
+    if spec and node:start() < top_line then
       local name = extract_name(node, buf)
       if name and name ~= "" then
         table.insert(crumbs, 1, "%#" .. spec[2] .. "#" .. spec[1] .. " " .. esc(truncate(name, 32)))
@@ -139,7 +140,7 @@ local function toggle()
   end
 end
 
-vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "CursorMoved", "CursorMovedI" }, {
+vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "CursorMoved", "CursorMovedI", "WinScrolled" }, {
   group = augroup,
   callback = function()
     if enabled then
